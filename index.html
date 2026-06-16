@@ -20,7 +20,6 @@
             align-items: center;
             min-height: 100vh;
             padding: 60px 20px;
-            gap: 80px; /* Space between the two pages */
         }
 
         .card {
@@ -257,6 +256,57 @@
             60% { transform: translateY(-7px); }
         }
 
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(1.05); }
+        }
+
+        .open-btn {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fdfbf7;
+            background-color: #C8102E; /* Red Button */
+            border: 3px solid #002855;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            display: inline-block;
+            box-shadow: 6px 6px 0px #002855;
+            transition: all 0.2s;
+            font-family: "Arial Black", Impact, sans-serif;
+            text-transform: uppercase;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 8px 0px #002855;
+            background-color: #a00d24;
+        }
+        
+        .open-btn:active {
+            transform: translateY(2px);
+            box-shadow: 2px 2px 0px #002855;
+        }
+
         @media (max-width: 768px) {
             .footer {
                 flex-direction: column;
@@ -288,7 +338,7 @@
 <body>
 
     <!-- Front Cover Page -->
-    <div class="card front-page">
+    <div id="front-page" class="card front-page">
         <!-- Custom Delhi Police Logo SVG -->
         <div class="logo-container">
             <svg width="220" height="220" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -320,13 +370,13 @@
             <span style="font-size: 0.7em; color: #002855; text-shadow: 2px 2px 0px #C8102E;">Welcomes You</span>
         </h1>
 
-        <div class="scroll-prompt">
-            Scroll Down To Open ↓
-        </div>
+        <button class="open-btn" onclick="openInvitation()">
+            Open Invitation ✉️
+        </button>
     </div>
 
     <!-- Main Invitation Page -->
-    <div class="card">
+    <div id="main-page" class="card hidden">
         
         <!-- Header -->
         <div class="header">
@@ -401,5 +451,22 @@
         </div>
     </div>
 
+    <script>
+        function openInvitation() {
+            const frontPage = document.getElementById('front-page');
+            const mainPage = document.getElementById('main-page');
+
+            // Trigger fade out on front page
+            frontPage.classList.add('fade-out');
+
+            // Wait for fade out to finish (450ms) before hiding it and showing main page
+            setTimeout(() => {
+                frontPage.classList.add('hidden');
+                mainPage.classList.remove('hidden');
+                mainPage.classList.add('fade-in');
+                window.scrollTo(0, 0); // Scroll back to top
+            }, 450);
+        }
+    </script>
 </body>
 </html>
