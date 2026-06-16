@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Party Invitation - Rajpal Singh (S.I.)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            /* Bold dark Police Blue background to make the card POP */
+            background-color: #001224; 
+            background-image: repeating-linear-gradient(45deg, #001224, #001224 10px, #001830 10px, #001830 20px);
+            font-family: "Georgia", "Times New Roman", Times, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fdfbf7;
+            /* Aggressive 90s Red and Blue borders */
+            border: 6px solid #002855; /* Police Blue */
+            outline: 3px solid #C8102E; /* Police Red */
+            outline-offset: -12px;
+            max-width: 800px;
+            width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            /* Iconic 90s offset Red and Blue double drop shadow */
+            box-shadow: 10px 10px 0px #002855, 16px 16px 0px #C8102E; 
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            /* Custom SVG Police Shield with Police Blue stroke */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 20 L90 50 C90 75 50 95 50 95 C50 95 10 75 10 50 L10 20 Z' fill='none' stroke='%23002855' stroke-width='1.5'/%3E%3Ccircle cx='50' cy='45' r='20' fill='none' stroke='%23002855' stroke-width='1.5'/%3E%3Ctext x='50' y='48' font-size='12' text-anchor='middle' fill='%23002855' font-family='Arial' font-weight='bold' letter-spacing='2'%3ED P%3C/text%3E%3Ctext x='50' y='80' font-size='6' text-anchor='middle' fill='%23002855' font-family='Arial'%3ESERVICE • JUSTICE%3C/text%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            /* "SO LOWWW" opacity */
+            opacity: 0.05; 
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .header {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #C8102E; /* Red */
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .ganesha-icon {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+            display: block;
+            color: #C8102E;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #C8102E; /* Red */
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-family: "Arial Black", Impact, sans-serif; /* Boomer bold aesthetic */
+            text-shadow: 3px 3px 0px #002855; /* Blue Drop Shadow */
+        }
+        .subtitle {
+            font-size: 1.6rem;
+            font-style: italic;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 3rem;
+            color: #002855; /* Blue */
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .department {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #C8102E; /* Red */
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #222;
+            margin: 0 auto 25px auto;
+            max-width: 650px;
+            font-weight: 500;
+        }
+        .divider {
+            color: #002855;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            opacity: 0.5;
+        }
+
+        .datetime-box {
+            border: 3px solid #002855;
+            border-left: 15px solid #C8102E; /* Heavy Red block accent */
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #f4f1ea;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #002855;
+        }
+
+        .details-section {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .detail-block {
+            text-align: center;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #C8102E;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .details-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #002855;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            margin-top: 30px;
+            border-top: 3px solid #002855;
+            padding-top: 30px;
+            text-align: left;
+            gap: 20px;
+        }
+        
+        .footer-left {
+            flex: 1;
+            background-color: #f4f1ea;
+            border: 2px solid #002855;
+            border-top: 6px solid #C8102E; /* Red accent top */
+            padding: 20px;
+        }
+
+        .footer-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .invitation-from-title {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #C8102E;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .footer-box {
+            border: 2px solid #002855;
+            padding: 15px 20px;
+            background-color: #f4f1ea;
+            text-align: center;
+        }
+
+        .icon-text {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                flex-direction: column;
+            }
+            .footer-left, .footer-right {
+                width: 100%;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+            .card {
+                padding: 30px 20px;
+                outline-offset: -6px;
+                box-shadow: 6px 6px 0px #002855, 10px 10px 0px #C8102E; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        
+        <!-- Header -->
+        <div class="header">
+            <span class="ganesha-icon">🕉️</span>
+            !! श्री गणेशाय नम: !!
+        </div>
+
+        <!-- Main Title -->
+        <h1>Retirement Party</h1>
+        <div class="subtitle">Celebration In Honor of</div>
+        <h2>Rajpal Singh (S.I.)</h2>
+        <div class="department">(Delhi Police)</div>
+
+        <!-- Message -->
+        <p class="message">
+            After 38 Years 6 Months of Hard Work and Dedication, it is time for him to take a break. 
+            Let's Celebrate his hard work, and give him our best wishes on his retirement.
+        </p>
+
+        <!-- Centered Date Box -->
+        <div class="datetime-box">
+            📅 Tuesday, 30th June, 2026 <br>
+            ⏰ Dinner: 7:00 PM
+        </div>
+
+        <div class="divider">❧ ~~~~~~~~~~ ☙</div>
+
+        <!-- Centered Programme & Venue -->
+        <div class="details-section">
+            <div class="detail-block">
+                <div class="section-title"><span>🔔</span> Programme</div>
+                <div class="details-text">Dinner...................7:00 PM</div>
+            </div>
+            
+            <div class="detail-block">
+                <div class="section-title"><span>📍</span> VENUE</div>
+                <div class="details-text">
+                    AMAN GARDEN<br>
+                    Main Khera Road, Najafgarh,<br>
+                    New Delhi-110043
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Contacts -->
+        <div class="footer">
+            <div class="footer-left">
+                <div class="invitation-from-title">Invitation From:</div>
+                <p style="font-size: 1.3rem; margin-bottom: 15px;"><strong>Rajpal Singh (S.I.)</strong></p>
+                <div class="icon-text">
+                    <span>🏡</span>
+                    <p>R Z M-412, Gopal Nagar,<br>Phase-II, Najafgarh, New Delhi-110043</p>
+                </div>
+                <div class="icon-text">
+                    <span>📞</span>
+                    <p>M: 9013293269, 9999299743,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8448250507</p>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <div class="footer-box">
+                    <p><strong>With warm regards,</strong></p>
+                    <p style="color: #C8102E; font-weight: bold;">His Family,</p>
+                    <p>Relatives & Friends</p>
+                </div>
+                <div class="footer-box" style="border-style: dashed; border-color: #C8102E;">
+                    <p><em>Special invitation from family</em></p>
+                    <p style="color: #002855; font-weight: bold; font-size: 1.2rem; margin-top: 5px;">Kiyaansh, Nirvik,</p>
+                    <p style="color: #002855; font-weight: bold; font-size: 1.2rem;">Asmi, Krishiv</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
