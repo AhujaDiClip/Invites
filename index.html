@@ -16,10 +16,11 @@
             background-image: repeating-linear-gradient(45deg, #001224, #001224 10px, #001830 10px, #001830 20px);
             font-family: "Georgia", "Times New Roman", Times, serif;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 60px 20px;
+            gap: 80px; /* Space between the two pages */
         }
 
         .card {
@@ -87,6 +88,7 @@
             color: #2c3e50;
             margin-bottom: 10px;
         }
+        
         h2 {
             font-size: 3rem;
             color: #002855; /* Blue */
@@ -210,6 +212,51 @@
             margin-bottom: 5px;
         }
 
+        .front-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+            gap: 30px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+            filter: drop-shadow(5px 5px 0px rgba(0, 40, 85, 0.5)); /* Blue shadow on logo */
+        }
+
+        .welcome-text {
+            font-size: 3.8rem;
+            color: #C8102E; /* Police Red */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: "Arial Black", Impact, sans-serif;
+            text-shadow: 4px 4px 0px #002855; /* Police Blue Drop Shadow */
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .scroll-prompt {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #002855;
+            background-color: #f4f1ea;
+            border: 3px solid #002855;
+            padding: 10px 25px;
+            border-radius: 50px;
+            animation: bounce 2s infinite;
+            display: inline-block;
+            box-shadow: 4px 4px 0px #C8102E;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
         @media (max-width: 768px) {
             .footer {
                 flex-direction: column;
@@ -228,11 +275,57 @@
                 outline-offset: -6px;
                 box-shadow: 6px 6px 0px #002855, 10px 10px 0px #C8102E; 
             }
+            .welcome-text {
+                font-size: 2.8rem;
+            }
+            body {
+                gap: 50px;
+                padding: 30px 15px;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Front Cover Page -->
+    <div class="card front-page">
+        <!-- Custom Delhi Police Logo SVG -->
+        <div class="logo-container">
+            <svg width="220" height="220" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Gold/Yellow Glow or Wreath base -->
+                <circle cx="100" cy="100" r="95" fill="#fdfbf7" stroke="#002855" stroke-width="4"/>
+                <circle cx="100" cy="100" r="85" fill="none" stroke="#C8102E" stroke-width="2" stroke-dasharray="5,5"/>
+                
+                <!-- Main Shield Base -->
+                <path d="M 100 20 L 160 45 C 160 110 100 160 100 160 C 100 160 40 110 40 45 Z" fill="#002855" stroke="#C8102E" stroke-width="6"/>
+                <!-- Inner Red Shield -->
+                <path d="M 100 30 L 150 50 C 150 105 100 145 100 145 C 100 145 50 105 50 50 Z" fill="#C8102E"/>
+                <!-- Inner Blue Core -->
+                <path d="M 100 40 L 135 55 C 135 95 100 125 100 125 C 100 125 65 95 65 55 Z" fill="#002855"/>
+                
+                <!-- DP Letters -->
+                <text x="100" y="102" font-family="'Arial Black', Arial, sans-serif" font-weight="bold" font-size="45" fill="#fdfbf7" text-anchor="middle">DP</text>
+                
+                <!-- Bottom Banner -->
+                <path d="M 30 145 Q 100 170 170 145 L 160 165 Q 100 190 40 165 Z" fill="#002855" stroke="#C8102E" stroke-width="3"/>
+                <text x="100" y="166" font-family="'Arial Black', Arial, sans-serif" font-weight="bold" font-size="11" fill="#fdfbf7" text-anchor="middle" letter-spacing="1">DELHI POLICE</text>
+
+                <!-- Top Star/Ashoka placeholder -->
+                <path d="M 100 5 L 105 15 L 115 15 L 108 22 L 110 32 L 100 26 L 90 32 L 92 22 L 85 15 L 95 15 Z" fill="#C8102E" />
+            </svg>
+        </div>
+
+        <h1 class="welcome-text">
+            Ahlawat Family <br>
+            <span style="font-size: 0.7em; color: #002855; text-shadow: 2px 2px 0px #C8102E;">Welcomes You</span>
+        </h1>
+
+        <div class="scroll-prompt">
+            Scroll Down To Open ↓
+        </div>
+    </div>
+
+    <!-- Main Invitation Page -->
     <div class="card">
         
         <!-- Header -->
